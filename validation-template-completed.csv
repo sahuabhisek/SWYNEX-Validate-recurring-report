@@ -1,0 +1,8 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"PASS; 150 rows; target 18768, actual 21838, cost 4085","PASS; rows 150; target 18768, actual 21838, cost 4085; differences [0, 0, 0, 0]; flags none",Pass,"evidence/T01.xlsx, Controls sheet"
+T02,Missing or empty input,FAIL; 1 row flagged Missing value,"FAIL; rows 160; target 20056, actual 23181, cost 4359; differences [0, 0, -163, 0]; flags {'Missing value': 1}",Pass,"evidence/T02.xlsx, Controls sheet"
+T03,Constraint violation,FAIL; Unknown team and Negative value flagged,"FAIL; rows 160; target 20056, actual 23344, cost 4322; differences [0, 0, 0, -37]; flags {'Unknown team': 1, 'Negative value': 1}",Pass,"evidence/T03.xlsx, Controls sheet"
+T04,Refresh with 10 new rows,"PASS; 160 rows; target 20056, actual 23344, cost 4359","PASS; rows 160; target 20056, actual 23344, cost 4359; differences [0, 0, 0, 0]; flags none",Pass,"evidence/T04.xlsx, Controls sheet"
+T05,Rows added but control line not entered,FAIL; row difference 10,"FAIL; rows 160; target 20056, actual 23344, cost 4359; differences [10, 1288, 1506, 274]; flags none",Pass,"evidence/T05.xlsx, Controls sheet"
+T06,Same batch pasted twice,FAIL; 20 rows flagged Duplicate ID; row difference 10,"FAIL; rows 170; target 21344, actual 24850, cost 4633; differences [10, 1288, 1506, 274]; flags {'Duplicate ID': 20}",Pass,"evidence/T06.xlsx, Controls sheet"
+T07,Completely empty data sheet,FAIL - no data,"FAIL - no data; rows 0; target 0, actual 0, cost 0; differences [-150, -18768, -21838, -4085]; flags none",Pass,"evidence/T07.xlsx, Controls sheet"
